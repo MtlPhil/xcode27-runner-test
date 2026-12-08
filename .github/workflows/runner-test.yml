@@ -1,0 +1,13 @@
+name: Runner test
+on: [push, workflow_dispatch]
+jobs:
+  xcode27:
+    runs-on: xcode-27
+    timeout-minutes: 5
+    steps:
+      - run: echo "xcode-27 ok"; sw_vers; ls /Applications | grep -i xcode
+  macos_latest:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "macos-latest ok"; sw_vers
